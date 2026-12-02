@@ -492,3 +492,34 @@ h2{font-size:clamp(2.3rem,4vw,4rem)!important;letter-spacing:-.05em}
 #cv .mg-note{margin-top:22px}
 @media (max-width:1100px){.bx-me,.bx-num,.bx-tl,.bx-how,.bx-lang,.bx-skills{grid-column:span 12}}
 @media (max-width:640px){.bx-me{grid-template-columns:1fr}.me-photo{min-height:120px}.tl2{overflow-x:auto;gap:14px}.bento{gap:12px}}
+
+/* ===== Detailed CV: 3-column one-page ===== */
+.dcv{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;color:#10313a}
+.dc-col{background:#fff;border:1px solid #d3e4dc;border-radius:20px;padding:20px 22px}
+.dc-col h4{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 1.05rem 'Space Grotesk',sans-serif}
+.dc-col h4 i{font-style:normal;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.dc-exp h4 i{background:#dff4ea}.dc-edu h4 i{background:#ece6ff}.dc-res h4 i{background:#fff0d9}
+.dc-col ol{list-style:none;margin:0;padding:0}
+.dc-col li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:9px 0;border-top:1px solid #edf3f0;transition:background .2s}
+.dc-col li:first-child{border-top:0;padding-top:0}
+.dc-col li:hover{background:linear-gradient(90deg,#f2f8f5,transparent)}
+.dc-y{font:700 .7rem/1.5 'Space Grotesk',sans-serif;letter-spacing:.04em;color:#6d8a84;white-space:nowrap}
+.dc-exp .dc-y{color:#1d6b5c}.dc-edu .dc-y{color:#7a4fd0}.dc-res .dc-y{color:#b06a12}
+.dc-col b{display:block;font:600 .9rem/1.3 'Space Grotesk',sans-serif}
+.dc-col em{display:block;font-style:normal;font-size:.8rem;color:#4d6970;margin-top:1px}
+.dc-col small{display:block;font-size:.76rem;color:#7a948f;margin-top:3px;line-height:1.4}
+.dc-awards{margin-top:14px;background:#f7f2e8;border-radius:12px;padding:12px 14px}
+.dc-awards h5{margin:0 0 4px;font:700 .68rem 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b06a12}
+.dc-awards p{margin:0;font-size:.8rem;line-height:1.55;color:#5a4a33}
+.dc-dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dc-dl a{font:600 .78rem 'Space Grotesk',sans-serif;color:#10313a;text-decoration:none;border:1px solid #cfe0d8;border-radius:999px;padding:7px 12px;background:#f5faf7}
+.dc-dl a:first-child{background:#10313a;color:#fff;border-color:#10313a}
+@media (max-width:1100px){.dcv{grid-template-columns:1fr 1fr}.dc-res{grid-column:span 2}}
+@media (max-width:700px){.dcv{grid-template-columns:1fr}.dc-res{grid-column:auto}.dc-col li{grid-template-columns:72px 1fr}}
+/* journey with 9 nodes */
+.tl2-n span{max-width:70px;text-align:center;line-height:1.2}
+/* interactive photo frame */
+.me-photo{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.me-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;transition:transform .6s,filter .6s;filter:grayscale(.15)}
+.bx-me:hover .me-photo img{transform:scale(1.06);filter:none}
+.me-photo:after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(180deg,transparent 55%,#0b223680);pointer-events:none}
