@@ -213,3 +213,73 @@ body.pv-lock{overflow:hidden}
 .cert-card{break-inside:avoid;margin-bottom:18px;display:block}
 @media (max-width:1000px){.cert-grid{columns:2}}
 @media (max-width:640px){.cert-grid{columns:1}}
+
+/* ---- Hero CTA ---- */
+.hero-open{display:inline-flex;align-items:center;gap:10px;margin:4px 0 22px;font:600 .9rem 'Space Grotesk',sans-serif;color:#dff7c8;background:#b9f67c14;border:1px solid #b9f67c55;border-radius:999px;padding:8px 14px}
+.open-dot{width:9px;height:9px;border-radius:50%;background:#b9f67c;box-shadow:0 0 0 0 #b9f67c88;animation:openPulse 2s infinite}
+@keyframes openPulse{70%{box-shadow:0 0 0 10px #b9f67c00}100%{box-shadow:0 0 0 0 #b9f67c00}}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.button-cv{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;border:1px solid #b9f67c;color:#b9f67c;text-decoration:none;font:600 .95rem 'Space Grotesk',sans-serif;transition:background .2s,color .2s}
+.button-cv:hover{background:#b9f67c;color:#07111f}
+.gh-top{display:inline-flex;align-items:center;gap:7px;color:#dbeef3;text-decoration:none;border:1px solid #315067;border-radius:999px;padding:8px 13px;font:600 .82rem 'Space Grotesk',sans-serif;margin-right:8px;transition:border-color .2s,color .2s}
+.gh-top:hover{border-color:#b9f67c;color:#b9f67c}
+@media (max-width:900px){.gh-top span{display:none}}
+
+/* ---- About ---- */
+.about-photo{margin-top:40px;width:min(260px,70%);aspect-ratio:4/5;border-radius:28px;background:radial-gradient(circle at 30% 25%,#b9f67c55,#1a746e 45%,#0b2236);border:1px solid #3b6176;display:grid;place-items:end start;padding:22px;position:relative;overflow:hidden}
+.about-photo:after{content:"";position:absolute;inset:auto -30% -30% auto;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid #b9f67c55}
+.about-photo span{font:700 3rem 'Space Grotesk',sans-serif;letter-spacing:-.05em;color:#e9fbe0}
+.tl{list-style:none;margin:30px 0;padding:0 0 0 22px;border-left:2px solid #2f5268}
+.tl li{position:relative;padding:0 0 22px 18px}
+.tl li:before{content:"";position:absolute;left:-30px;top:4px;width:14px;height:14px;border-radius:50%;background:#0b1c2c;border:2px solid #7fd6c2}
+.tl li.now:before{background:#b9f67c;border-color:#b9f67c;box-shadow:0 0 14px #b9f67c}
+.tl span{display:block;font:700 .7rem 'Space Grotesk',sans-serif;letter-spacing:.16em;color:#8fb0be}
+.tl b{display:block;font:600 1.12rem 'Space Grotesk',sans-serif;margin:3px 0 2px}
+.tl em{font-style:normal;color:#a9c3cd;font-size:.9rem}
+.how{background:#0d2235;border:1px solid #2b4b60;border-radius:16px;padding:20px 22px;margin:8px 0 20px}
+.how h3{margin:0 0 12px;font:600 1.1rem 'Space Grotesk',sans-serif}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how-steps b{font:700 .78rem 'Space Grotesk',sans-serif;letter-spacing:.08em;color:#b9f67c}
+.how-steps p{margin:6px 0 0;color:#b5ccd5;font-size:.9rem;line-height:1.5}
+@media (max-width:700px){.how-steps{grid-template-columns:1fr}}
+
+/* ---- Experience: management block ---- */
+.mg-block{margin-top:60px}
+.mg-title{font:600 1.6rem 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0 0 18px;color:#10313a}
+.mg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mg-card{background:#fff;border:1px solid #cfe0d8;border-radius:16px;padding:20px}
+.mg-card .mg-k{font:700 .66rem 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5d8179}
+.mg-card h3{margin:6px 0 12px;font:600 1.1rem/1.25 'Space Grotesk',sans-serif;color:#10313a}
+.mg-card .project-tags span{color:#21434a;border-color:#bfd5cc;background:#f3f8f5}
+.mg-note{margin:16px 0 0;color:#4d6970}
+.mg-note a{color:#267e63;font-weight:600}
+@media (max-width:1100px){.mg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.mg-grid{grid-template-columns:1fr}}
+
+/* ---- Tag "more" ---- */
+.tag-more{cursor:pointer;font:600 .78rem 'Space Grotesk',sans-serif;border:1px dashed currentColor;background:transparent;color:#b9f67c;border-radius:999px;padding:5px 11px}
+.mg-card .tag-more{color:#267e63}
+.tag-hidden{display:none!important}
+
+/* ---- Walled Garden interactive card ---- */
+.wgx{position:relative;width:100%;height:100%;min-height:330px;display:grid;place-items:center;padding:24px}
+.wgx-win{width:min(440px,100%);background:#f7faf8;border-radius:14px;box-shadow:0 30px 60px #0008;overflow:hidden;color:#16383b;font-family:'DM Sans',Arial,sans-serif}
+.wgx-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#1d5a52;color:#e6f6ef;font:600 .72rem 'Space Grotesk',sans-serif}
+.wgx-bar i{width:8px;height:8px;border-radius:50%;background:#ffffff55}.wgx-bar span{margin-left:6px}
+.wgx-q{margin:12px 12px 8px auto;width:fit-content;max-width:85%;background:#e3efe9;border-radius:12px 12px 3px 12px;padding:8px 11px;font-size:.78rem}
+.wgx-card{margin:0 12px 12px;border:1px solid #d6e6dd;border-radius:10px;background:#fff;padding:10px 12px}
+.wgx-h{font-size:.74rem;font-weight:700}.wgx-h b{font-size:.6rem;letter-spacing:.1em;background:#dff1e7;color:#1d6b52;border-radius:4px;padding:2px 6px;margin-right:6px}
+.wgx-scale{width:100%;height:56px;margin:4px 0}
+.wgx-beam{transform-origin:150px 30px;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.wgx-beam line{stroke:#3a8a77;stroke-width:6;stroke-linecap:round}
+.wgx-beam .l{fill:#2f7f6b}.wgx-beam .r{fill:#b9524a}
+.wgx-scale polygon{fill:#9fb3ae}
+.wgx-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wgx-cols label{display:flex;flex-direction:column;gap:5px;font-size:.7rem;font-weight:700;padding:7px 8px;border:1px solid #e1ebe6;border-radius:8px}
+.wgx-cols .pro{color:#2f7f6b;border-left:3px solid #2f7f6b}.wgx-cols .con{color:#b9524a;border-left:3px solid #b9524a}
+.wgx-cols input{width:100%;accent-color:currentColor}
+.wgx-out{margin:8px 0 0;font-size:.74rem;font-weight:700;background:#eef5f2;border-radius:6px;padding:7px 9px}
+.wgx-hint{position:absolute;right:22px;bottom:16px;font:700 .66rem 'Space Grotesk',sans-serif;letter-spacing:.14em;color:#ffffffcc}
+
+/* ---- Tracker readability on light sections ---- */
+.page-tracker .tracker-item span:last-child{background:#07111fb8;padding:2px 7px;border-radius:6px}

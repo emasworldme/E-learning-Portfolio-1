@@ -143,3 +143,25 @@
     }));
   });
 })();
+/* Tag "more" + Walled Garden balance */
+(function(){
+  document.querySelectorAll('.project-tags, .skill-chips').forEach(box=>{
+    const tags=[...box.children].filter(x=>x.tagName==='SPAN');
+    const limit=box.classList.contains('skill-chips')?8:6;
+    if(tags.length<=limit+1) return;
+    tags.slice(limit).forEach(t=>t.classList.add('tag-hidden'));
+    const b=document.createElement('button'); b.type='button'; b.className='tag-more';
+    const n=tags.length-limit; b.textContent='+'+n+' more'; b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';
+      tags.slice(limit).forEach(t=>t.classList.toggle('tag-hidden',open));
+      b.setAttribute('aria-expanded',String(!open)); b.textContent=open?'+'+n+' more':'Show less';});
+    box.appendChild(b);
+  });
+  document.querySelectorAll('.wgx').forEach(w=>{
+    const pro=w.querySelector('.wgx-pro'),con=w.querySelector('.wgx-con'),beam=w.querySelector('.wgx-beam'),out=w.querySelector('.wgx-out');
+    const upd=()=>{const d=(+pro.value)-(+con.value);beam.style.transform='rotate('+(-d*2.2)+'deg)';
+      out.textContent=d>0?'Nach deiner Gewichtung überwiegt „Für die Position“. Hält das dem stärksten Gegenargument stand?':d<0?'Nach deiner Gewichtung überwiegt „Dagegen“. Welche Begründung fehlt deiner Position noch?':'Unentschieden – welches Argument könnte den Ausschlag geben?';};
+    [pro,con].forEach(i=>{i.addEventListener('input',upd);['pointerdown','mousedown','touchstart','click'].forEach(ev=>i.addEventListener(ev,e=>e.stopPropagation()));});
+    upd();
+  });
+})();
