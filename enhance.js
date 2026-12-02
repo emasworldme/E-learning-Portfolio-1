@@ -145,7 +145,7 @@
 })();
 /* Tag "more" + Walled Garden balance */
 (function(){
-  document.querySelectorAll('.project-tags, .skill-chips').forEach(box=>{
+  document.querySelectorAll('.project-tags, .skill-chips:not(.nomore)').forEach(box=>{
     const tags=[...box.children].filter(x=>x.tagName==='SPAN');
     const limit=box.classList.contains('skill-chips')?8:6;
     if(tags.length<=limit+1) return;
@@ -235,5 +235,24 @@
   document.querySelectorAll('.mr-steps').forEach(m=>{
     const bs=[...m.querySelectorAll('button')],out=m.querySelector('.mr-out');
     bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();bs.forEach(x=>x.classList.toggle('on',x===b));out.textContent=b.dataset.t;}));
+  });
+})();
+
+/* Bento: skills tabs + journey */
+(function(){
+  document.querySelectorAll('.bx-skills').forEach(b=>{
+    const tabs=[...b.querySelectorAll('.sk-tab')],ps=[...b.querySelectorAll('.sk-panel')];
+    tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});
+      ps.forEach(p=>p.hidden=p.dataset.skp!==t.dataset.sk);}));
+  });
+  document.querySelectorAll('.bx-tl').forEach(b=>{
+    const ns=[...b.querySelectorAll('.tl2-n')],out=b.querySelector('.tl2-out');
+    ns.forEach(n=>{const f=()=>{ns.forEach(x=>x.classList.toggle('on',x===n));out.textContent=n.dataset.t;};n.addEventListener('click',f);n.addEventListener('mouseenter',f);});
+  });
+  document.querySelectorAll('.bx-num [data-count], .bento [data-count]').forEach(el=>{
+    if(!('IntersectionObserver' in window)) return;
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const end=+el.dataset.count,t0=performance.now();
+      (function k(n){const p=Math.min(1,(n-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(k)})(t0);io.disconnect();}),{threshold:.4});
+    io.observe(el);
   });
 })();

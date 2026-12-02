@@ -426,3 +426,69 @@ a.preview-btn{text-decoration:none}
 .mr-out{margin:4px 0 0;max-width:170px;color:#dff7fa;font-size:.78rem;line-height:1.4}
 #project-mr .mr-graphic{flex-wrap:wrap;justify-content:center;padding:20px}
 #project-mr .mr-scan{width:clamp(170px,16vw,230px)}
+
+/* ===== Global type scale (calmer) ===== */
+h2{font-size:clamp(2.3rem,4vw,4rem)!important;letter-spacing:-.05em}
+.project-info h3,.project-card:not(.project-card-wide) h3{font-size:clamp(1.55rem,2.1vw,2.2rem)!important;letter-spacing:-.04em;margin:26px 0 14px!important}
+.project-info p{font-size:.98rem}
+.section-heading>p{font-size:1rem}
+.ai-step h3{font-size:1.4rem}
+
+/* ===== At-a-glance bento ===== */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin:6px 0 54px;color:#10313a}
+.bx{background:#fff;border:1px solid #d3e4dc;border-radius:20px;padding:20px 22px;position:relative;overflow:hidden;transition:box-shadow .3s,transform .3s}
+.bx:hover{box-shadow:0 18px 40px #1f3d3a1a}
+.bx-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.bx-h span{font:700 .7rem 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#267e63}
+.bx-h em{font-style:normal;font-size:.76rem;color:#6d8a84}
+.bx-me{grid-column:span 7;display:grid;grid-template-columns:150px 1fr;gap:22px;background:linear-gradient(150deg,#0f3b40,#14505a);color:#eaf6f2;border:0}
+.me-photo{border-radius:16px;background:radial-gradient(circle at 30% 25%,#b9f67c88,#1a746e 50%,#0b2236);display:grid;place-items:end start;padding:14px;min-height:190px}
+.me-photo span{font:700 2rem 'Space Grotesk',sans-serif;letter-spacing:-.05em;color:#efffe4}
+.me-k{font:700 .68rem 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b9f67c}
+.me-txt h3{margin:6px 0 8px;font:600 1.6rem/1.15 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#fff}
+.me-txt p{margin:0 0 12px;font-size:.92rem;line-height:1.55;color:#cfe5df}
+.me-txt .hero-open{margin:0 0 14px;font-size:.78rem;padding:6px 11px}
+.me-btns{display:flex;flex-wrap:wrap;gap:7px}
+.me-b{font:600 .78rem 'Space Grotesk',sans-serif;color:#eaf6f2;text-decoration:none;border:1px solid #ffffff40;border-radius:999px;padding:6px 12px;transition:background .2s,color .2s}
+.me-b:hover{background:#ffffff1a}
+.me-b.pri{background:#b9f67c;color:#07111f;border-color:#b9f67c}
+.bx-num{grid-column:span 5;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+.bx-num div{background:#f2f8f5;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.bx-num b{font:700 2.4rem/1 'Space Grotesk',sans-serif;letter-spacing:-.05em;color:#1d6b5c}
+.bx-num div:nth-child(2) b{color:#7a4fd0}.bx-num div:nth-child(3) b{color:#c47a1a}.bx-num div:nth-child(4) b{color:#c2456b}
+.bx-num span{margin-top:6px;font-size:.78rem;line-height:1.35;color:#4d6970}
+.bx-tl{grid-column:span 8}
+.tl2{display:flex;justify-content:space-between;position:relative;padding:6px 4px 0}
+.tl2:before{content:"";position:absolute;left:18px;right:18px;top:24px;height:2px;background:linear-gradient(90deg,#7fd6c2,#a98bff,#f6ba5b,#b9f67c)}
+.tl2-n{cursor:pointer;position:relative;z-index:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;color:#4d6970;font-family:'Space Grotesk',sans-serif}
+.tl2-n b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #9cc5b8;font-size:.68rem;font-weight:700;color:#1d6b5c;transition:transform .2s,background .2s,color .2s}
+.tl2-n span{font-size:.68rem;font-weight:600;letter-spacing:.02em}
+.tl2-n:hover b,.tl2-n.on b{transform:scale(1.15);background:#1d6b5c;color:#fff;border-color:#1d6b5c}
+.tl2-n.on span{color:#10313a}
+.tl2-out{margin:14px 0 0;min-height:44px;font-size:.92rem;line-height:1.55;background:#f2f8f5;border-left:3px solid #b9f67c;border-radius:0 10px 10px 0;padding:10px 14px}
+.bx-how{grid-column:span 4;background:#10313a;color:#e6f2ef;border:0}
+.bx-how .bx-h span{color:#b9f67c}
+.bx-how ol{list-style:none;margin:0;padding:0;counter-reset:h;display:grid;gap:10px}
+.bx-how li{counter-increment:h;font-size:.86rem;line-height:1.45;color:#bcd4d0;padding-left:38px;position:relative}
+.bx-how li:before{content:"0" counter(h);position:absolute;left:0;top:0;font:700 .8rem 'Space Grotesk',sans-serif;color:#b9f67c}
+.bx-how li b{display:block;color:#fff;font:600 .95rem 'Space Grotesk',sans-serif}
+.bx-lang{grid-column:span 4}
+.lg{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:4px 12px;margin-bottom:12px}
+.lg span{font:600 .9rem 'Space Grotesk',sans-serif}
+.lg i{display:block;height:8px;border-radius:4px;background:#e4eee9;position:relative;overflow:hidden}
+.lg i:after{content:"";position:absolute;inset:0;width:var(--w);border-radius:4px;background:linear-gradient(90deg,#7fd6c2,#1d6b5c)}
+.lg em{grid-column:2;font-style:normal;font-size:.74rem;color:#6d8a84}
+.bx-skills{grid-column:span 8}
+.sk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.sk-tab{cursor:pointer;font:600 .76rem 'Space Grotesk',sans-serif;border:1px solid #d3e4dc;background:#f5faf7;color:#2c4d52;border-radius:999px;padding:6px 11px;transition:all .2s}
+.sk-tab:hover{border-color:var(--c)}
+.sk-tab.on{background:#10313a;color:#fff;border-color:#10313a;box-shadow:inset 0 -3px 0 var(--c)}
+.sk-panel{display:flex;flex-wrap:wrap;gap:7px;animation:wfIn .35s both}
+.sk-panel[hidden]{display:none}
+.bx-skills .skill-chips span{color:#10313a;background:#f2f8f5;border:1px solid #d3e4dc;font-size:.82rem;padding:6px 12px}
+.bx-skills .skill-chips span:hover{background:var(--c);border-color:var(--c);color:#07111f}
+.cv-sub{font:600 1.4rem 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#10313a;margin:0 0 16px;display:flex;align-items:baseline;gap:12px}
+.cv-sub span{font:700 .68rem 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6d8a84}
+#cv .mg-note{margin-top:22px}
+@media (max-width:1100px){.bx-me,.bx-num,.bx-tl,.bx-how,.bx-lang,.bx-skills{grid-column:span 12}}
+@media (max-width:640px){.bx-me{grid-template-columns:1fr}.me-photo{min-height:120px}.tl2{overflow-x:auto;gap:14px}.bento{gap:12px}}
