@@ -67,6 +67,26 @@
       example:'Kurzes fiktives Beispiel: What? Ich stellte eine Frage und antwortete nach kurzer Pause selbst. So What? Vielleicht war die Denkzeit zu knapp; allerdings könnten auch die Aufgabenstellung oder die Gruppensituation eine Rolle gespielt haben. Now What? In der nächsten Einheit plane ich eine Minute zum Nachdenken ein und prüfe, ob mehr eigenständige Beiträge mit Begründungen entstehen [S0750][S0751].\n\nWelche Beobachtung in deinem eigenen Beispiel würdest du zusätzlich benötigen?'
     }
   ];
+  // Redaktionell erstellte Visualisierungen zu den Offline-Karten (Inhalte aus den jeweiligen Kursabschnitten)
+  const offlineVisuals = {
+    'ped-andrag': {type:'compare',title:'Pädagogik und Andragogik im Vergleich',columns:['Pädagogik (traditionell)','Andragogik (Knowles)'],rows:[
+      {aspect:'Wer steuert?',values:['vor allem die Lehrperson','Lernende steuern mit']},
+      {aspect:'Rolle der Erfahrung',values:['eher gering','zentrale Lernressource']},
+      {aspect:'Orientierung',values:['am Fach/Stoff','an Problemen und Anwendung']},
+      {aspect:'Warum lernen?',values:['Vorgaben von außen','Sinn und Nutzen erkennen']},
+      {aspect:'Vorbehalt',values:['kein reines Kinder-Modell','nicht automatisch für alle Erwachsenen']}],note:'Kein Gegensatz nach Alter, sondern ein kontextabhängiges Kontinuum.'},
+    'andrag': {type:'map',title:'Andragogik nach Knowles',nodes:[{id:'a',label:'Andragogik',central:true,info:'Ansatz zur Unterstützung des Lernens Erwachsener.'},
+      {id:'s',label:'Selbststeuerung',info:'Erwachsene wollen ihr Lernen mitbestimmen.'},{id:'e',label:'Erfahrung',info:'Bisherige Erfahrungen sind Ressource fürs Lernen.'},
+      {id:'p',label:'Problemorientierung',info:'Lernen an lebensnahen, beruflichen Problemen.'},{id:'n',label:'Nutzen verstehen',info:'Lernende möchten wissen, wozu sie etwas lernen.'},
+      {id:'g',label:'Grenzen',info:'Gilt nicht ausnahmslos für alle Erwachsenen.'}],edges:[{from:'a',to:'s'},{from:'a',to:'e'},{from:'a',to:'p'},{from:'a',to:'n'},{from:'a',to:'g',label:'aber'}]},
+    'selfdirected': {type:'process',title:'Selbstgesteuertes Lernen als Kreislauf',cycle:true,steps:[{label:'Lernbedarf erkennen',info:'Was muss ich lernen – und warum?'},{label:'Ziele formulieren',info:'Konkrete, erreichbare Lernziele setzen.'},{label:'Materialien & Strategien wählen',info:'Passende Wege und Ressourcen auswählen.'},{label:'Fortschritt prüfen',info:'Selbst kontrollieren, was erreicht wurde – ggf. mit Unterstützung.'}],note:'Wer wenig Zeit, Vorwissen oder Strategien hat, braucht anfangs Begleitung.'},
+    'motivation-cognition': {type:'dashboard',title:'Kognitive und motivationale Faktoren',kpis:[{value:'2',label:'Dimensionen'},{value:'fluide',label:'Intelligenz: neue Probleme'},{value:'kristallin',label:'Intelligenz: Wissen'}],parts:[
+      {type:'compare',title:'Vergleich',columns:['Kognitiv','Motivational'],rows:[{aspect:'Worum geht es?',values:['Informationsverarbeitung','Warum und wie ausdauernd gelernt wird']},{aspect:'Beispiele',values:['Problemlösen, Tempo, Fachwissen','Lebensphase, Rollen, Erwartung eigener Wirksamkeit']},{aspect:'Didaktische Folge',values:['Zeit und Vorwissen berücksichtigen','Sinn und Relevanz sichtbar machen']}]},
+      {type:'map',title:'Zusammenspiel',nodes:[{id:'l',label:'Lernerfolg',central:true},{id:'k',label:'Kognition',info:'Fluide und kristalline Fähigkeiten.'},{id:'m',label:'Motivation',info:'Ziele, Relevanz, Selbstwirksamkeit.'},{id:'z',label:'Zeitdruck',info:'Kann trotz Motivation hemmen.'},{id:'s',label:'Sinn',info:'Fachlich passend, aber sinnlos erlebt → wenig Engagement.'}],edges:[{from:'k',to:'l'},{from:'m',to:'l'},{from:'z',to:'k',label:'belastet'},{from:'s',to:'m',label:'stärkt'}]}]},
+    'constructivism': {type:'process',title:'Konstruktivistisch lehren',steps:[{label:'Vorwissen sichtbar machen',info:'Wie haben Lernende das Problem bisher gelöst?'},{label:'Neues einordnen',info:'Neue Informationen werden mit Vorwissen verknüpft.'},{label:'Eigene Erklärungen',info:'Lernende formulieren ihre Deutungen.'},{label:'An Beispielen prüfen',info:'Deutungen an Fällen testen und überarbeiten.'}]},
+    'behaviorism': {type:'process',title:'Behavioristische Lernlogik',steps:[{label:'Reiz',info:'Situation oder Aufgabe.'},{label:'Verhalten',info:'Beobachtbare Reaktion.'},{label:'Konsequenz',info:'Verstärkung oder Bestrafung, zeitnah.'},{label:'Verhaltensänderung',info:'Lernen = veränderte Wahrscheinlichkeit des Verhaltens.'}],note:'Innere Denkprozesse bleiben in diesem Modell eher im Hintergrund.'},
+    'reflection': {type:'process',title:'Reflexion: What? · So What? · Now What?',cycle:true,steps:[{label:'What?',info:'Konkrete Situation und Beobachtungen beschreiben.'},{label:'So What?',info:'Mit Begriffen/Literatur deuten, Alternativen prüfen.'},{label:'Now What?',info:'Begründeten nächsten Handlungsschritt ableiten.'}]}
+  };
   const sourceById = new Map(docs.map(d => [d.id,d]));
   const shortReply = /^(ja|ja gerne|gerne|okay|ok|klar|bitte|weiter|yes|gut|nein|no|warum|wieso|ein beispiel|kannst du ein beispiel geben|erkläre genauer)[.!? ]*$/i;
   function cardFor(question) {const q=fold(question);return offlineCards.find(card=>card.test(q)) || null;}
@@ -99,12 +119,13 @@
 
   const session = {mode:'understand', history:[], turns:0, modeTurns:{}, selected:[], aiAvailable:false, pending:false, initialTopic:'', lastTopic:'', onlineError:false};
   const stripIds = t => String(t).replace(/\n\nReflexionsfrage: /g,'\n\n').replace(/\s*(\[S\d{4}\])+/g,'').replace(/[ \t]+([.,;:!?])/g,'$1');
-  function addMessage(text, role, sources = [], note = '') {
+  function addMessage(text, role, sources = [], note = '', visual = null) {
     if (role !== 'user') text = stripIds(text);
     const item = document.createElement('article'); item.className = `msg ${role}`;
     const speaker = document.createElement('div'); speaker.className = 'speaker'; speaker.textContent = role === 'user' ? 'DU' : 'WALLED GARDEN';
     const body = document.createElement('div'); body.className = 'msg-body'; body.textContent = text;
     item.append(speaker, body);
+    if (visual && window.WGVisual) { const v = window.WGVisual.render(visual); if (v) item.append(v); }
     if (cfg.showSourceHint && sources.length && role !== 'user') {
       const d=document.createElement('details'); d.className='src-hint'; const sm=document.createElement('summary'); sm.textContent='Woher weiß ich das?'; d.append(sm);
       const ul=document.createElement('ul'); [...new Set(sources.map(x=>x.title))].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li);}); d.append(ul); item.append(d);
@@ -158,7 +179,7 @@
           '\n\nWelche Beobachtung oder welches Gegenbeispiel würde deine Aussage stützen oder einschränken?',
           sources:cardSources(card),note:'Fachlich redigierte, quellenbasierte Offline-Hilfe · keine individuelle KI-Bewertung'};
       }
-      return {answer:card.answer,sources:cardSources(card),note:'Fachlich redigierte, quellenbasierte Offline-Antwort · kein LLM'};
+      return {answer:card.answer,sources:cardSources(card),note:'Fachlich redigierte, quellenbasierte Offline-Antwort · kein LLM',visual:offlineVisuals[card.id]||null};
     }
     if (!sources.length) return {answer:'Für diese Frage liegt mir im freigegebenen Kursmaterial keine ausreichend passende Textstelle vor. Bitte nenne einen genaueren Fachbegriff oder frage die Lehrperson.',sources:[],note:'Offline · keine nicht belegte Behauptung'};
     // Offline ohne KI: keine echte Umformulierung möglich – daher ehrlich, kurz und gesprächig.
@@ -171,6 +192,52 @@
     if (!best.length) return {answer:'Hm, dazu finde ich in unseren Kursmaterialien gerade nichts Passendes. Magst du es mit einem anderen Begriff versuchen?',sources:[],note:''};
     return {answer:'Ich bin gerade im Offline-Modus und kann nicht frei formulieren – aber das hier aus unserem Kursmaterial trifft deine Frage am besten:\n\n'+best.map(x=>'„'+x+'“').join('\n\n')+'\n\nWenn der KI-Dienst wieder verbunden ist, erkläre ich es dir gern in eigenen Worten.',
       sources:sources.slice(0,2),note:''};
+  }
+
+  // ---- Argumente der Lernenden visualisieren (Modi 02–04), lokal aus ihrem eigenen Text + Kursbelegen ----
+  const clip=(t,n=150)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t;};
+  const cap=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
+  function courseGist(q, prefer){ // kurzer Kursbefund zu einer Aussage
+    const ds=search(q,10).filter(d=>d.kind==='concept'); for(const d of ds){ const ss=String(d.text).replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).map(x=>x.replace(/^[•\-–\s]+/,'')).filter(x=>x.length>40&&x.length<230&&!/\?$/.test(x));
+      const terms=new Set(tokens(q)); const best=ss.map(x=>({x,sc:tokens(x).filter(t=>terms.has(t)).length+(prefer&&prefer.test(fold(x))?2:0)})).sort((a,b)=>b.sc-a.sc)[0]; if(best&&best.sc>0) return {text:clip(best.x.replace(/\s*•\s*/g,': ').replace(/^[^:]{3,40}:\s*/,''),170),info:'Aus: '+d.title.replace(/\s*\(\d\)/g,'').replace(/\.pdf$/,'')}; } return null; }
+  function parseArgument(msg){
+    const t=String(msg).replace(/^(meine these|ich behaupte|these)\s*:\s*/i,'').trim();
+    const f=fold(t); const m=t.match(/^(.*?)(?:,?\s+(?:weil|denn|da)\s+)(.*)$/is);
+    let claim=m?m[1]:t.split(/(?<=[.!?])\s+/)[0]; let rest=m?m[2]:t.slice(claim.length);
+    let counter=''; const c=rest.match(/^(.*?)(?:[.,;]?\s*(?:aber|jedoch|allerdings|andererseits|trotzdem)\b\s*)(.*)$/is); if(c){rest=c[1];counter=c[2];}
+    else { const c2=claim.match(/^(.*?)(?:,?\s*(?:aber|jedoch|allerdings)\b\s*)(.*)$/is); if(c2){claim=c2[1];counter=c2[2];} }
+    const reasons=rest.split(/(?:\.\s+|;\s*|\s+und\s+(?:weil|da)\s+|\b(?:außerdem|zudem|ein weiterer grund ist,?)\s+)/i).map(x=>x.replace(/^[,.\s]+|[.\s]+$/g,'')).filter(x=>x.length>8).slice(0,3);
+    const abs=(f.match(/\b(immer|nie|niemals|alle|jeder|jede|keiner|nur|ausschliesslich|grundsaetzlich)\b/g)||[]);
+    const qual=(t.match(/\b(oft|häufig|meist(?:ens)?|manchmal|eher|tendenziell|in vielen Fällen|unter bestimmten Bedingungen|nicht immer)\b/i)||[])[0];
+    return {claim:cap(clip(claim.replace(/^(ich (denke|glaube|finde|meine),? (dass )?)/i,''),180)),reasons:reasons.map(r=>clip(r,160)),counter:clip(counter,160),abs,qual};
+  }
+  function argumentVisual(msg, mode){
+    const a=parseArgument(msg); if(!a.claim) return null;
+    if(mode==='reason'){
+      return {type:'argument',title:'Dein Argument im Überblick',
+        claim:{text:a.claim,info:'Deine zentrale Aussage.'},
+        qualifier:a.qual?{text:'„'+a.qual+'“ – du schränkst bewusst ein.'}:{text:'',hint:a.abs.length?`Du sagst „${a.abs[0]}“ – gilt das wirklich ausnahmslos? Für wen eher, für wen weniger?`:'Für wen oder unter welchen Bedingungen gilt deine These?'},
+        reasons:(a.reasons.length?a.reasons:[null]).map(r=>r?{text:r,strength:Math.min(1,.35+r.length/220),evidence:courseGist(r+' '+a.claim)||{text:'',hint:'Welcher Kursbegriff stützt diesen Grund?'}}:{text:'',hint:'Warum? Ergänze einen Grund mit „weil …“.'}),
+        counter:a.counter?{text:a.counter}:(()=>{const g=courseGist(a.claim,/(jedoch|allerdings|grenze|nicht (fuer )?alle|nicht automatisch|kritik|vorsicht|nicht immer)/);return g?{text:g.text,info:'Möglicher Einwand aus dem Kursmaterial · '+g.info}:{text:'',hint:'Wer würde dir widersprechen – mit welchem Argument?'};})(),
+        rebuttal:{text:'',hint:'Wie antwortest du auf den Einwand? Hält deine These, oder präzisierst du sie?'},
+        note:'Gestrichelte Bausteine sind deine nächsten Denkschritte. Klick auf einen Baustein für Details.'};
+    }
+    if(mode==='counter'){
+      const pro=[{text:a.claim,weight:2,info:'Deine Ausgangsposition'}].concat(a.reasons.map(r=>({text:r,weight:2})));
+      const contra=[]; if(a.counter) contra.push({text:a.counter,weight:2,info:'Dein eigener Einwand'});
+      const g1=courseGist(a.claim,/(jedoch|allerdings|grenze|nicht (fuer )?alle|nicht automatisch|kritik|nicht immer|vorsicht)/); if(g1&&!contra.some(c=>c.text===g1.text)) contra.push({text:g1.text,weight:2,info:'Aus dem Kursmaterial · '+g1.info});
+      const g2=courseGist(a.claim+' '+a.reasons.join(' ')); if(g2&&g2.text!==(g1&&g1.text)) (a.counter?pro:contra.length<2?contra:pro).push({text:g2.text,weight:1,info:'Aus dem Kursmaterial · '+g2.info});
+      if(!contra.length) contra.push({text:'Noch kein Gegenargument – formuliere eins!',weight:0});
+      return {type:'debate',title:'Abwägen: Position und Gegenposition',pro_title:'Für deine Position',contra_title:'Dagegen',pro:pro.slice(0,4),contra:contra.slice(0,4),note:'Gewichte selbst – die Waage zeigt dein vorläufiges Urteil, keine richtige Lösung.'};
+    }
+    if(mode==='transfer'){
+      const ds=search(msg,10).filter(d=>d.kind==='concept').slice(0,3);
+      const acts=String(msg).split(/(?<=[.!?])\s+/).filter(x=>/\b(würde|werde|plane|möchte|ich lasse|ich gebe|ich beginne|ich starte|zuerst|dann)\b/i.test(x)).map(x=>clip(x,170));
+      const rows=ds.map((d,i)=>{const g=courseGist(msg+' '+d.title); return {principle:g?g.text:clip(d.text,150),action:acts[i]||'',indicator:'',info:g?g.info:''};});
+      const cs=String(msg).match(/\b(?:in|bei|für)\s+(?:einem|einer|meinem|meiner)\s+(?:(?!\b(?:würde|werde|möchte|plane|will|soll)\b)[^.,;]){4,70}/i);
+      return rows.length?{type:'transfer',title:'Vom Kursprinzip zur Praxis',case:cs?cap(cs[0]):'',rows,note:'Leere Felder sind bewusst offen: Formuliere, was du tun würdest und woran du Erfolg beobachten kannst.'}:null;
+    }
+    return null;
   }
   function setConnection(online, errorText='') {
     session.aiAvailable = online;
@@ -225,17 +292,17 @@
         const result = await onlineDialogueWithHistory(msg, prior); typing(false);
         sources = result.sources;
         showSources(sources);
-        addMessage(result.answer,'assistant',sources,'KI-gestützter Dialog · akademische Aussagen anhand der Quellen prüfen');
+        addMessage(result.answer,'assistant',sources,'KI-gestützter Dialog · akademische Aussagen anhand der Quellen prüfen',result.visual||(session.mode!=='understand'&&!shortReply.test(msg)?argumentVisual(msg,session.mode):null));
       } else {
         const local=offlineDialogue(msg,sources,topicalQuestion);
         showSources(local.sources);
-        addMessage(local.answer,'assistant',local.sources,local.note);
+        addMessage(local.answer,'assistant',local.sources,local.note,(session.mode!=='understand'&&!shortReply.test(msg)?argumentVisual(msg,session.mode):null)||local.visual||null);
       }
     } catch(err) {
       setConnection(false,'KI vorübergehend nicht erreichbar');
       const local=offlineDialogue(msg,sources,topicalQuestion);
       showSources(local.sources);
-      addMessage('Der KI-Dienst ist momentan nicht erreichbar. Ich nutze nun die verfügbare Offline-Hilfe.\n\n'+local.answer,'assistant',local.sources,local.note);
+      addMessage('Der KI-Dienst ist momentan nicht erreichbar. Ich nutze nun die verfügbare Offline-Hilfe.\n\n'+local.answer,'assistant',local.sources,local.note,local.visual||null);
     } finally{typing(false);session.pending=false;elements.send.disabled=false;elements.input.focus();}
   }
   async function onlineDialogueWithHistory(msg, prior) {
