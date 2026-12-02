@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<manifest identifier="walled_garden_reasoning_2_1" version="2.1" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<manifest identifier="walled_garden_chat_3_0" version="3.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
  <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
- <organizations default="org1"><organization identifier="org1"><title>Walled Garden — Reasoning &amp; Reflection</title><item identifier="item1" identifierref="res1"><title>Argumentieren und Lernen mit Quellen</title></item></organization></organizations>
- <resources><resource identifier="res1" type="webcontent" adlcp:scormtype="sco" href="index.html"><file href="index.html"/><file href="style.css"/><file href="config.js"/><file href="corpus.js"/><file href="app.js"/><file href="reflection_data.js"/><file href="reflection.js"/><file href="Hausarbeit_Option_2_Leitfaden_und_Bewertungsraster.docx"/></resource></resources>
+ <organizations default="org1"><organization identifier="org1"><title>Walled Garden — Lerndialog</title><item identifier="item1" identifierref="res1"><title>Argumentieren und Lernen mit Quellen</title></item></organization></organizations>
+ <resources><resource identifier="res1" type="webcontent" adlcp:scormtype="sco" href="index.html"><file href="index.html"/><file href="style.css"/><file href="config.js"/><file href="corpus.js"/><file href="app.js"/></resource></resources>
 </manifest>

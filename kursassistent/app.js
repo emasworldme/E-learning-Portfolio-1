@@ -98,27 +98,26 @@
   }
 
   const session = {mode:'understand', history:[], turns:0, modeTurns:{}, selected:[], aiAvailable:false, pending:false, initialTopic:'', lastTopic:'', onlineError:false};
+  const stripIds = t => String(t).replace(/\n\nReflexionsfrage: /g,'\n\n').replace(/\s*(\[S\d{4}\])+/g,'').replace(/[ \t]+([.,;:!?])/g,'$1');
   function addMessage(text, role, sources = [], note = '') {
+    if (role !== 'user') text = stripIds(text);
     const item = document.createElement('article'); item.className = `msg ${role}`;
     const speaker = document.createElement('div'); speaker.className = 'speaker'; speaker.textContent = role === 'user' ? 'DU' : 'WALLED GARDEN';
     const body = document.createElement('div'); body.className = 'msg-body'; body.textContent = text;
     item.append(speaker, body);
-    if (sources.length && role !== 'user') {
-      const tags = document.createElement('div'); tags.className = 'cite-tags';
-      for (const source of sources) {
-        const tag = document.createElement('button'); tag.type = 'button'; tag.textContent = `[${source.id}]`;
-        tag.title = `Fundstelle: ${source.title}`; tag.onclick = () => {const node = document.getElementById(`source-${source.id}`); if (node) {node.scrollIntoView({behavior:'smooth', block:'center'}); const d=node.querySelector('details'); if(d)d.open=true;}};
-        tags.append(tag);
-      }
-      item.append(tags);
+    if (cfg.showSourceHint && sources.length && role !== 'user') {
+      const d=document.createElement('details'); d.className='src-hint'; const sm=document.createElement('summary'); sm.textContent='Woher weiß ich das?'; d.append(sm);
+      const ul=document.createElement('ul'); [...new Set(sources.map(x=>x.title))].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li);}); d.append(ul); item.append(d);
     }
-    if (note) { const n = document.createElement('div'); n.className = 'mode-note'; n.textContent = note; item.append(n); }
+    if (note && cfg.showModeNote) { const n = document.createElement('div'); n.className = 'mode-note'; n.textContent = note; item.append(n); }
     elements.messages.append(item); elements.messages.scrollTop = elements.messages.scrollHeight;
     session.history.push({role, content: text});
     return item;
   }
+  function typing(on){ let n=document.getElementById('typing'); if(on&&!n){ n=document.createElement('div'); n.id='typing'; n.className='msg assistant typing'; n.innerHTML='<div class="speaker">WALLED GARDEN</div><div class="msg-body"><span></span><span></span><span></span></div>'; elements.messages.append(n); elements.messages.scrollTop=elements.messages.scrollHeight; } if(!on&&n) n.remove(); }
   function showSources(sources) {
     session.selected = sources;
+    if (!cfg.showSourcePanel) return;
     elements.matched.textContent = `${sources.length} Fundstelle${sources.length === 1 ? '' : 'n'}`;
     elements.sourceList.replaceChildren();
     if (!sources.length) {
@@ -162,24 +161,20 @@
       return {answer:card.answer,sources:cardSources(card),note:'Fachlich redigierte, quellenbasierte Offline-Antwort · kein LLM'};
     }
     if (!sources.length) return {answer:'Für diese Frage liegt mir im freigegebenen Kursmaterial keine ausreichend passende Textstelle vor. Bitte nenne einen genaueren Fachbegriff oder frage die Lehrperson.',sources:[],note:'Offline · keine nicht belegte Behauptung'};
-    // Generic offline fallback: show a limited, explicitly marked evidence summary,
-    // rather than pretending to produce a novel language-model synthesis.
+    // Offline ohne KI: keine echte Umformulierung möglich – daher ehrlich, kurz und gesprächig.
     const terms = new Set(tokens(topicalQuestion));
-    const selected = sources.slice(0,3).map(source => {
-      const parts = String(source.text || '').replace(/\s+/g,' ').split(/(?<=[.!?])\s+/);
-      const ranked = parts.map(sentence=>({sentence,score:tokens(sentence).filter(t=>terms.has(t)).length}))
-        .filter(x=>x.sentence.length>45).sort((a,b)=>b.score-a.score);
-      let excerpt=(ranked[0]?.sentence || String(source.text||'')).trim();
-      if (excerpt.length>240) excerpt=excerpt.slice(0,237).replace(/\s+\S*$/,'')+'…';
-      return `• ${excerpt} [${source.id}]`;
-    });
-    return {answer:'Im freigegebenen Kursmaterial finde ich dazu diese inhaltlichen Anhaltspunkte:\n\n'+selected.join('\n\n')+
-      '\n\nDies sind gekürzte Quellenaussagen, noch keine eigenständige KI-Synthese. Für eine frei formulierte, abwägende Antwort muss der KI-Dienst verbunden sein.\n\nWelche dieser Aussagen soll ich mit dir genauer diskutieren?',
-      sources:sources.slice(0,3),note:'Quellenbasierte Offline-Auszüge · keine generative KI'};
+    const pool = [...search(topicalQuestion,12).filter(d=>d.kind==='concept'), ...sources];
+    const best = [...new Map(pool.map(d=>[d.id,d])).values()].slice(0,2).map(source => {
+      const parts = String(source.text || '').replace(/\s+/g,' ').replace(/^[•\-–\s]+/,'').split(/(?<=[.!?])\s+/);
+      return parts.map(x=>({x:x.replace(/^[•\-–\s]+/,''),sc:tokens(x).filter(t=>terms.has(t)).length})).filter(o=>o.x.length>45&&o.x.length<260&&!/\?$/.test(o.x)&&!/^(Beschreiben|Erl\u00e4utern|Diskutieren|Analysieren|Nennen) Sie/.test(o.x)).map(o=>({...o,x:o.x.replace(/([a-z\u00e4\u00f6\u00fc])([A-Z\u00c4\u00d6\u00dc])/g,'$1: $2')})).sort((p,q)=>q.sc-p.sc)[0]?.x;
+    }).filter(Boolean);
+    if (!best.length) return {answer:'Hm, dazu finde ich in unseren Kursmaterialien gerade nichts Passendes. Magst du es mit einem anderen Begriff versuchen?',sources:[],note:''};
+    return {answer:'Ich bin gerade im Offline-Modus und kann nicht frei formulieren – aber das hier aus unserem Kursmaterial trifft deine Frage am besten:\n\n'+best.map(x=>'„'+x+'“').join('\n\n')+'\n\nWenn der KI-Dienst wieder verbunden ist, erkläre ich es dir gern in eigenen Worten.',
+      sources:sources.slice(0,2),note:''};
   }
   function setConnection(online, errorText='') {
     session.aiAvailable = online;
-    elements.state.textContent = online ? 'KI-Dialog aktiv · Quellengebunden' : errorText ? `Offline-Antworten · ${errorText}` : 'Offline · Quellenbasierte Kurzantworten';
+    elements.state.textContent = online ? 'Online · antwortet aus den Kursmaterialien' : errorText ? `Offline-Antworten · ${errorText}` : 'Offline · eingeschränkte Antworten';
   }
   async function pingBackend() {
     if (!cfg.apiUrl) {setConnection(false);return;}
@@ -192,7 +187,7 @@
     } catch {setConnection(false,'Verbindung nicht verfügbar');}
   }
   function showIntro() {
-    addMessage('Willkommen! Stelle deine Fachfrage – ich beginne mit einer inhaltlichen Antwort und passenden Kursquellen. Anschließend können wir deine Begründung und mögliche Gegenargumente diskutieren. Ohne verbundenen KI-Dienst gibt es redigierte Offline-Antworten zu ausgewählten Kursthemen; für frei formulierte Antworten auf beliebige Fragen benötigen wir den KI-Dienst.','assistant');
+    addMessage('Hey! 👋 Frag mich einfach alles zu unserem Kurs – zu Andragogik, Motivation, Lerntheorien, Fernbildung oder deiner Reflexionsarbeit. Ich antworte dir direkt und in eigenen Worten, und zwar nur auf Basis unserer Kursmaterialien. Wenn dort etwas nicht steht, sage ich dir das ehrlich.','assistant');
   }
   function selectMode(mode) {
     if (!modeInfo[mode]) return;
@@ -218,7 +213,7 @@
     const topicalQuestion = (shortReply.test(msg) || isDiscussionFollowup) ? (session.lastTopic || session.initialTopic) : msg;
     const prior = session.history.slice(-10);
     addMessage(msg,'user');session.turns++;session.modeTurns[session.mode]=(session.modeTurns[session.mode]||0)+1;updateSteps();
-    session.pending=true;elements.send.disabled=true;
+    session.pending=true;elements.send.disabled=true;typing(true);
     const sourceQuery = topicalQuestion.slice(0,500);
     let sources=search(sourceQuery,4);
     const matchedCard = cardFor(topicalQuestion);
@@ -227,7 +222,7 @@
     try {
       if(session.aiAvailable) {
         // Do not submit the just-added user message twice in history.
-        const result = await onlineDialogueWithHistory(msg, prior);
+        const result = await onlineDialogueWithHistory(msg, prior); typing(false);
         sources = result.sources;
         showSources(sources);
         addMessage(result.answer,'assistant',sources,'KI-gestützter Dialog · akademische Aussagen anhand der Quellen prüfen');
@@ -241,7 +236,7 @@
       const local=offlineDialogue(msg,sources,topicalQuestion);
       showSources(local.sources);
       addMessage('Der KI-Dienst ist momentan nicht erreichbar. Ich nutze nun die verfügbare Offline-Hilfe.\n\n'+local.answer,'assistant',local.sources,local.note);
-    } finally{session.pending=false;elements.send.disabled=false;elements.input.focus();}
+    } finally{typing(false);session.pending=false;elements.send.disabled=false;elements.input.focus();}
   }
   async function onlineDialogueWithHistory(msg, prior) {
     const controller = new AbortController();

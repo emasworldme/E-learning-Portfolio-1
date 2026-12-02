@@ -12,7 +12,7 @@
   <div class="page">
     <header class="masthead">
       <div class="brand"><span class="brand-mark" aria-hidden="true">WG</span><div><span class="eyebrow">WALLED GARDEN · ERWACHSENENBILDUNG</span><h1>Denken. Begründen. Reflektieren.</h1></div></div>
-      <p>Ein geschützter Lernraum für wissenschaftlich fundierte Gespräche. Nicht nur Antworten suchen – eigene Gedanken mit Quellen prüfen, reflektieren und einen persönlichen Schreibplan entwickeln.</p>
+      <p>Ein geschützter Lernraum für wissenschaftlich fundierte Gespräche. Frag wie bei einer Kommilitonin: Die Antworten stammen ausschließlich aus den freigegebenen Kursmaterialien – in eigenen Worten erklärt, ohne Copy-Paste.</p>
       <div class="badges"><span class="badge" id="source-count">Quellen werden geladen …</span><span class="badge" id="connection-state" role="status">Prüfe Gesprächsmodus …</span></div>
     </header>
 
@@ -25,7 +25,7 @@
           <button type="button" class="mode" data-mode="counter" aria-pressed="false"><span class="mode-icon">03</span><span><strong>Gegenposition</strong><small>Alternativen untersuchen</small></span></button>
           <button type="button" class="mode" data-mode="transfer" aria-pressed="false"><span class="mode-icon">04</span><span><strong>Transfer</strong><small>Auf neue Fälle anwenden</small></span></button>
         </div>
-        <div class="reflect-nav"><a href="#reflection-title">✦ Reflexionswerkstatt · Option 2</a><p class="small">Thematische Checkliste, kommentiertes Schreibbeispiel und Bewertungsraster.</p></div><div class="steps" aria-labelledby="steps-title">
+        <div class="steps" aria-labelledby="steps-title">
           <h2 id="steps-title">Argumentationsweg</h2>
           <ol id="reasoning-steps"><li>Position formulieren</li><li>Begründung erklären</li><li>Quellen heranziehen</li><li>Gegenargument prüfen</li><li>Position überarbeiten</li></ol>
           <p class="small">Orientierungshilfe, keine automatische Bewertung.</p>
@@ -34,7 +34,7 @@
 
       <main class="main-panel">
         <section class="chat-panel" aria-labelledby="chat-title">
-          <div class="chat-head"><div><h2 id="chat-title">Lerndialog</h2><p id="mode-description">Stelle eine Frage: zuerst eine Antwort, dann Quellen und Reflexion.</p></div><div class="chat-actions"><button type="button" class="quiet" id="export-btn" title="Sitzung als Text exportieren">Export</button><button type="button" class="quiet" id="reset-btn" title="Nur diese Sitzung leeren">Neu starten</button></div></div>
+          <div class="chat-head"><div><h2 id="chat-title">Lerndialog</h2><p id="mode-description">Frag einfach – ich antworte aus unseren Kursmaterialien.</p></div><div class="chat-actions"><button type="button" class="quiet" id="export-btn" title="Sitzung als Text exportieren">Export</button><button type="button" class="quiet" id="reset-btn" title="Nur diese Sitzung leeren">Neu starten</button></div></div>
           <div class="prompt-bar" id="prompt-bar" aria-label="Gesprächseinstiege">
             <button type="button" data-prompt="Wie unterscheiden sich Pädagogik und Andragogik?">Pädagogik & Andragogik</button>
             <button type="button" data-prompt="Welche Rolle spielt selbstgesteuertes Lernen in der Erwachsenenbildung?">Selbstgesteuertes Lernen</button>
@@ -48,45 +48,14 @@
           </form>
         </section>
 
-        <section class="reflection-panel" id="reflection-workshop" aria-labelledby="reflection-title">
-          <div class="reflection-head">
-            <div><span class="eyebrow dark">REFLEXIONSWERKSTATT · OPTION 2</span><h2 id="reflection-title">Deine Reflexion Schritt für Schritt</h2><p>Ein eigenes Lehrerlebnis und eine Erfahrung als lernende Person untersuchen – und beide in einen begründeten Handlungsplan überführen.</p></div>
-            <span class="assignment-tag">What? · So What? · Now What?</span>
-          </div>
-          <div class="assignment-notice"><strong>Wichtig:</strong> Checkliste und Mustertext sind Lernhilfen, keine automatische Bewertung oder abgabefertige Hausarbeit. <a href="Hausarbeit_Option_2_Leitfaden_und_Bewertungsraster.docx" download>Originalleitfaden und Bewertungsraster (DOCX)</a></div>
-          <div class="reflect-fields">
-            <div class="field-full"><label for="reflection-topic">Dein Thema / deine Leitfrage</label><input id="reflection-topic" maxlength="220" placeholder="z. B. Denkzeit und Beteiligung in Seminargruppen" aria-describedby="reflection-topic-help"><small id="reflection-topic-help">Das Thema bestimmt die Zusatzfragen deiner Checkliste und das fiktive Musterbeispiel.</small></div>
-            <div><label for="experience-teaching">Situation A · Als lehrende Person (optional)</label><textarea id="experience-teaching" maxlength="1300" rows="3" placeholder="Was hast du angeleitet? Was hast du konkret beobachtet?"></textarea></div>
-            <div><label for="experience-learning">Situation B · Als lernende Person (optional)</label><textarea id="experience-learning" maxlength="1300" rows="3" placeholder="An welcher anderen Seminareinheit hast du teilgenommen? Was hast du wahrgenommen?"></textarea></div>
-          </div>
-          <div class="reflection-actions"><button id="generate-checklist" type="button" class="primary-action">✓ Checkliste erstellen</button><button id="generate-example" type="button" class="secondary-action">✦ Reflexionsbeispiel anzeigen</button><button id="export-reflection" type="button" class="quiet">Checkliste exportieren</button></div>
-          <p id="reflection-status" class="reflection-status" role="status" aria-live="polite">Leitfaden geladen. Ohne KI-Verbindung gibt es regelbasierte Lernhilfen. Dein Fortschritt wird nicht gespeichert – vor dem Schließen exportieren.</p>
-          <div class="reflect-output">
-            <section class="checklist-card" aria-labelledby="checklist-title">
-              <div class="tool-heading"><h3 id="checklist-title">Deine interaktive Checkliste</h3><span id="checklist-progress" class="counter-pill">0 / 0</span></div>
-              <div class="progress-track" role="progressbar" id="checklist-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Checklistenfortschritt"><span id="checklist-progressfill"></span></div>
-              <p class="small">Markiere erledigte Schritte selbst. Der Fortschritt misst keine Textqualität und ergibt keine Note.</p>
-              <div id="reflection-checklist"></div>
-            </section>
-            <section class="example-card" aria-labelledby="example-title">
-              <div class="tool-heading"><h3 id="example-title">Muster einer akademischen Reflexion</h3><span class="counter-pill">Fiktiv</span></div>
-              <p class="small">Das Beispiel illustriert Argumentationsschritte. Beobachtungen sind erfunden; Literaturverweise dürfen nur nach echter Quellenprüfung übernommen werden.</p>
-              <div id="reflection-example" class="example-content" aria-live="polite"><p>Gib ein Thema an und wähle „Reflexionsbeispiel anzeigen“.</p></div>
-            </section>
-          </div>
-          <details class="rubric-details"><summary>Bewertungsraster, Umfang und APA-7-Anforderungen ansehen</summary>
-            <div class="rubric-layout"><div><h3>Bewertungskriterien · 100 Punkte</h3><div id="rubric-list"></div><p class="small">Notenschlüssel ist im Leitfaden ein Vorschlag; verbindliche Modulregelungen gehen vor.</p></div><div><h3>Formale Anforderungen</h3><div id="formal-list"></div><h3>Reflexionslogik</h3><p><strong>What?</strong> Konkrete Situation beschreiben. <strong>So What?</strong> Beobachtung mit Begriffen und Literatur deuten, Alternativen prüfen. <strong>Now What?</strong> Einen begründeten, beobachtbaren nächsten Schritt planen.</p></div></div>
-          </details>
-        </section>
-        <section class="source-panel" aria-labelledby="sources-title"><div class="source-head"><div><h2 id="sources-title">Quellen zum Gespräch</h2><p>Nachvollziehbare Fundstellen, keine ungeprüften Web-Ergebnisse.</p></div><span id="source-match-count">0 Fundstellen</span></div><div id="source-list" class="source-list"><p class="empty-sources">Relevante Kursstellen erscheinen hier, sobald du ein Thema eingibst.</p></div></section>
+        
+        <section class="source-panel" hidden aria-labelledby="sources-title"><div class="source-head"><div><h2 id="sources-title">Quellen zum Gespräch</h2><p>Nachvollziehbare Fundstellen, keine ungeprüften Web-Ergebnisse.</p></div><span id="source-match-count">0 Fundstellen</span></div><div id="source-list" class="source-list"><p class="empty-sources">Relevante Kursstellen erscheinen hier, sobald du ein Thema eingibst.</p></div></section>
       </main>
     </div>
-    <footer><div><strong>Quellengebundener Lernraum.</strong> Ohne verbundenen KI-Dienst gibt es redigierte Antworten auf ausgewählte Kursthemen und gekennzeichnete Quellenauszüge. Für beliebige Fragen und individuelle Begründungsanalysen ist der KI-Dienst erforderlich. Gespräche werden in diesem Paket nicht dauerhaft gespeichert.</div><button type="button" id="complete-btn" class="quiet">Lerneinheit als bearbeitet markieren</button></footer>
+    <footer><div><strong>Geschützter Lernraum.</strong> Walled Garden sucht nur in den freigegebenen Kursmaterialien und formuliert die Antwort frei. Ohne verbundenen KI-Dienst sind nur eingeschränkte Antworten möglich. Gespräche werden in diesem Paket nicht dauerhaft gespeichert.</div><button type="button" id="complete-btn" class="quiet">Lerneinheit als bearbeitet markieren</button></footer>
   </div>
   <script src="config.js"></script>
   <script src="corpus.js"></script>
-  <script src="reflection_data.js"></script>
   <script src="app.js"></script>
-  <script src="reflection.js"></script>
 </body>
 </html>
