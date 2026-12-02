@@ -145,3 +145,23 @@ body.pv-lock{overflow:hidden}
  .lc-note{opacity:1}
  .fx-up{opacity:1;transform:none}
 }
+
+/* ---- Learning lab cards ---- */
+#lab .lab-hint{color:#4d6970;line-height:1.6;margin:0 0 30px;max-width:640px;border-top:1px solid #b8cfc6;padding-top:24px}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.lab-card{background:#fff;border:1px solid #cfe0d8;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.lab-card:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c)}
+.lab-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px #1f3d3a22}
+.lab-card-top{display:flex;justify-content:space-between;align-items:center}
+.lab-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 25%,#fff)}
+.lab-n{font:700 .68rem 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5d8179}
+.lab-card h3{margin:4px 0 0;font:600 1.55rem/1.15 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#10313a}
+.lab-card p{margin:0;color:#4d6970;line-height:1.55;font-size:.95rem;flex:1}
+.lab-sets{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.lc-set{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:#10313a;background:#f3f8f5;border:1px solid #d6e6dd;border-radius:10px;padding:11px 14px;font:600 .86rem 'Space Grotesk',sans-serif;transition:background .2s,border-color .2s}
+.lc-set b{font-weight:700;color:#267e63;white-space:nowrap}
+.lc-set:hover{background:color-mix(in srgb,var(--c) 22%,#fff);border-color:var(--c)}
+.lab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lab-grid .lab-card:last-child{grid-column:span 2}
+@media (max-width:1000px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid .lab-card:last-child{grid-column:span 1}}
+@media (max-width:640px){.lab-grid{grid-template-columns:1fr}}
