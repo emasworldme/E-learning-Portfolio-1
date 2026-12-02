@@ -523,3 +523,8 @@ h2{font-size:clamp(2.3rem,4vw,4rem)!important;letter-spacing:-.05em}
 .me-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;transition:transform .6s,filter .6s;filter:grayscale(.15)}
 .bx-me:hover .me-photo img{transform:scale(1.06);filter:none}
 .me-photo:after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(180deg,transparent 55%,#0b223680);pointer-events:none}
+.ai-gets{list-style:none;margin:2px 0 4px;padding:0;display:grid;gap:6px}
+.ai-gets li{position:relative;padding-left:22px;font-size:.86rem;color:#d4e6ec}
+.ai-gets li:before{content:"✓";position:absolute;left:0;top:0;font-weight:700;color:#b9f67c}
+.ai-step.s2 .ai-gets li:before{color:#a98bff}.ai-step.s3 .ai-gets li:before{color:#f6ba5b}
+.ai-step p{flex:none}
