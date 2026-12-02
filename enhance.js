@@ -165,3 +165,35 @@
     upd();
   });
 })();
+/* Try-it for external projects + skill navigation */
+(function(){
+  document.querySelectorAll('article[data-try]').forEach(card=>{
+    const a=card.querySelector('.project-actions'); if(!a) return;
+    const ex=[...a.querySelectorAll('a')].find(x=>x.href.split('?')[0]===card.dataset.try.split('?')[0]); if(ex){ex.className='preview-btn';ex.innerHTML=card.id==='project-game'?'▶ Play on itch.io ↗':'▶ Try it ↗';a.prepend(ex);return;}
+    const b=document.createElement('a'); b.className='preview-btn'; b.href=card.dataset.try; b.target='_blank'; b.rel='noopener noreferrer';
+    b.innerHTML=card.id==='project-game'?'▶ Play on itch.io ↗':'▶ Try it ↗'; a.prepend(b);
+  });
+  const map=[
+    [/rise/i,'#project-rise'],[/storyline/i,'#project-storyline'],[/articulate|storyboard|microlearning|interactive tutorial/i,'.tool-panel'],
+    [/scorm|moodle|frontline|lms/i,'#project-rise-new'],[/multilingual|language/i,'#project-storyline'],
+    [/walled|source-grounded|prompt|corpus|ai assist|generative ai|ai-supported|educational technology|human-in-the-loop|content governance/i,'#ai-teaching'],
+    [/scrum|sprint|kanban|backlog|acceptance|agile|problem solving|team coordination|stakeholder|grant/i,'#management-evidence'],
+    [/customer|workforce|operating|raci|process|governance|change control|continuous|service/i,'#management-evidence'],
+    [/notion/i,'#project-notion'],[/github/i,'#contact'],
+    [/unity|c#|visual studio|game|narrative|worldbuilding/i,'#project-game'],
+    [/python|^c$|sql|algorithm|data struct|web dev|cyber|html/i,'#certificates'],
+    [/ux|usability/i,'#certificates'],
+    [/adult|curriculum|instructional|needs analysis|learner-centric|scalable/i,'#lab'],
+    [/mixed|qualitative|quantitative|scale|pre–post|evaluation|academic|thesis/i,'#cv'],
+    [/turkish|english|german/i,'#cv']
+  ];
+  const certs=document.querySelector('.cert-grid'); if(certs&&!certs.id) certs.id='certificates';
+  function go(sel){const el=document.querySelector(sel); if(!el) return;
+    if(el.matches('.project-card.wf-hide')){const all=document.querySelector('.wf-btn[data-filter=all]'); all&&all.click();}
+    el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('jump-hl'); void el.offsetWidth; el.classList.add('jump-hl');}
+  document.querySelectorAll('.skill-chips span').forEach(ch=>{
+    const t=ch.textContent.trim(); const m=map.find(([re])=>re.test(t)); if(!m) return;
+    ch.classList.add('skill-link'); ch.tabIndex=0; ch.setAttribute('role','link'); ch.title='Where I use this ↗';
+    const f=()=>go(m[1]); ch.addEventListener('click',f); ch.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});
+  });
+})();

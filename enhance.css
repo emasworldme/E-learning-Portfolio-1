@@ -283,3 +283,30 @@ body.pv-lock{overflow:hidden}
 
 /* ---- Tracker readability on light sections ---- */
 .page-tracker .tracker-item span:last-child{background:#07111fb8;padding:2px 7px;border-radius:6px}
+
+/* ---- About inside CV (light bg) ---- */
+.cv-about{display:grid;grid-template-columns:280px 1fr;gap:48px;margin:10px 0 60px;color:#10313a}
+.cv-about-side h3{margin:18px 0 6px;font:600 1.3rem 'Space Grotesk',sans-serif}
+.cv-about .about-photo{margin-top:0;width:100%}
+.cv-about .about-note{color:#4d6970;font-size:.9rem;line-height:1.7}
+.cv-about .about-note a{color:#267e63;font-weight:600}
+.cv-about .about-lead{font:500 clamp(1.3rem,2vw,1.8rem)/1.35 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 16px;color:#10313a}
+.cv-about-main>p{color:#3f5f66;line-height:1.7;margin:0 0 26px;max-width:760px}
+.cv-about-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
+.cv-about .tl{margin:0;border-left-color:#b9cfc6}
+.cv-about .tl li:before{background:#e8f1ec;border-color:#267e63}
+.cv-about .tl li.now:before{background:#b9f67c;border-color:#5f9c2c}
+.cv-about .tl span{color:#5d8179}.cv-about .tl em{color:#4d6970}
+.cv-about .how{background:#fff;border-color:#cfe0d8;margin:0}
+.cv-about .how h3{color:#10313a}.cv-about .how-steps{grid-template-columns:1fr}
+.cv-about .how-steps b{color:#267e63}.cv-about .how-steps p{color:#4d6970}
+@media (max-width:900px){.cv-about,.cv-about-cols{grid-template-columns:1fr}.cv-about .about-photo{width:200px}}
+/* skill links */
+.skill-link{cursor:pointer}
+.skill-link:after{content:" ↗";opacity:0;transition:opacity .2s}
+.skill-link:hover:after,.skill-link:focus:after{opacity:1}
+.jump-hl{animation:jumpHl 1.8s ease}
+@keyframes jumpHl{0%,100%{box-shadow:0 0 0 0 #b9f67c00}20%{box-shadow:0 0 0 6px #b9f67c}}
+a.preview-btn{text-decoration:none}
+
+.project-actions a.preview-btn{color:#07111f!important;border-bottom:0!important;padding:9px 16px}
