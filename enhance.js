@@ -134,3 +134,12 @@
     counters.forEach(el => el.textContent = el.dataset.count);
   }
 })();
+/* Articulate tool tabs */
+(function(){
+  document.querySelectorAll('.tool-panel').forEach(p=>{
+    p.querySelectorAll('.tp-tab').forEach(t=>t.addEventListener('click',()=>{
+      p.querySelectorAll('.tp-tab').forEach(x=>{x.classList.toggle('active',x===t);x.setAttribute('aria-selected',x===t)});
+      p.querySelectorAll('[data-tp-panel]').forEach(b=>b.hidden=b.dataset.tpPanel!==t.dataset.tp);
+    }));
+  });
+})();
