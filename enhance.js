@@ -1,0 +1,136 @@
+/* Portfolio enhancements: filters, live previews, radar, counters, scroll reveal */
+(function(){
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Live preview modal ---------- */
+  const overlay = document.createElement('div');
+  overlay.className = 'pv-overlay';
+  overlay.setAttribute('role','dialog');
+  overlay.setAttribute('aria-modal','true');
+  overlay.setAttribute('aria-label','Live preview');
+  overlay.innerHTML = '<div class="pv-box"><div class="pv-bar"><span class="pv-dots"><i></i><i></i><i></i></span><span class="pv-title"></span><a class="pv-open" target="_blank" rel="noopener">Open in new tab ↗</a><button type="button" class="pv-close" aria-label="Close preview">Close ✕</button></div><iframe class="pv-frame" title="Live preview" loading="lazy"></iframe></div>';
+  document.body.appendChild(overlay);
+  const frame = overlay.querySelector('.pv-frame');
+  const title = overlay.querySelector('.pv-title');
+  const openLink = overlay.querySelector('.pv-open');
+  let lastFocus = null;
+
+  function openPreview(url, name){
+    lastFocus = document.activeElement;
+    title.textContent = 'Live preview · ' + name;
+    openLink.href = url;
+    frame.src = url;
+    overlay.classList.add('open');
+    document.body.classList.add('pv-lock');
+    overlay.querySelector('.pv-close').focus();
+  }
+  function closePreview(){
+    overlay.classList.remove('open');
+    document.body.classList.remove('pv-lock');
+    setTimeout(()=>{ frame.src = 'about:blank'; }, 300);
+    if (lastFocus) lastFocus.focus();
+  }
+  overlay.addEventListener('click', e => { if (e.target === overlay) closePreview(); });
+  overlay.querySelector('.pv-close').addEventListener('click', closePreview);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closePreview(); });
+
+  document.querySelectorAll('[data-preview]').forEach(el => {
+    const url = el.getAttribute('data-preview');
+    const name = el.getAttribute('data-preview-name') || 'Project';
+    if (el.matches('article')) {
+      const actions = el.querySelector('.project-actions');
+      if (!actions) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'preview-btn';
+      b.innerHTML = '▶ Try it here';
+      b.addEventListener('click', e => { e.preventDefault(); openPreview(url, name); });
+      actions.prepend(b);
+    } else {
+      el.addEventListener('click', e => { e.preventDefault(); openPreview(url, name); });
+    }
+  });
+
+  /* ---------- Filters ---------- */
+  const bar = document.querySelector('.work-filters');
+  const grid = document.querySelector('#work .project-grid');
+  if (bar && grid) {
+    const cards = [...grid.querySelectorAll('.project-card')];
+    bar.querySelectorAll('.wf-btn').forEach(btn => {
+      const f = btn.dataset.filter;
+      const n = f === 'all' ? cards.length : cards.filter(c => (c.dataset.cat||'').split(' ').includes(f)).length;
+      const b = document.createElement('b'); b.textContent = n; btn.appendChild(b);
+      btn.addEventListener('click', () => {
+        bar.querySelectorAll('.wf-btn').forEach(x => { x.classList.toggle('active', x === btn); x.setAttribute('aria-pressed', x === btn); });
+        grid.classList.toggle('wf-compact', f !== 'all');
+        cards.forEach((c,i) => {
+          const show = f === 'all' || (c.dataset.cat||'').split(' ').includes(f);
+          c.classList.toggle('wf-hide', !show);
+          c.classList.remove('wf-anim');
+          if (show && !reduce) { void c.offsetWidth; c.style.animationDelay = (i*40)+'ms'; c.classList.add('wf-anim'); }
+        });
+      });
+    });
+  }
+
+  /* ---------- Denkpartner radar ---------- */
+  const shape = document.querySelector('.dp-radar .shape');
+  if (shape) {
+    const pts = document.querySelectorAll('.dp-radar .pt');
+    const cx = 150, cy = 150, R = 100, N = 6;
+    const states = [
+      [.25,.2,.15,.1,.2,.15],
+      [.55,.45,.3,.25,.4,.2],
+      [.8,.7,.6,.45,.6,.5],
+      [.95,.85,.8,.75,.8,.85],
+      [.6,.9,.5,.85,.45,.7]
+    ];
+    let k = 0;
+    function draw(vals){
+      const p = vals.map((v,i)=>{ const a = -Math.PI/2 + i*2*Math.PI/N; return [cx+Math.cos(a)*R*v, cy+Math.sin(a)*R*v]; });
+      shape.setAttribute('points', p.map(q=>q.join(',')).join(' '));
+      pts.forEach((c,i)=>{ c.setAttribute('cx',p[i][0]); c.setAttribute('cy',p[i][1]); });
+    }
+    let cur = states[0].slice();
+    draw(cur);
+    if (!reduce) {
+      let target = states[1], t0 = performance.now();
+      const from = cur.slice();
+      let start = from;
+      function step(now){
+        const t = Math.min(1,(now - t0)/1100), e = t<.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2;
+        cur = start.map((v,i)=> v + (target[i]-v)*e);
+        draw(cur);
+        if (t >= 1) { start = target; k = (k+1) % states.length; target = states[(k+1)%states.length]; t0 = now + 900; }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+  }
+
+  /* ---------- Counters ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+  const runCount = el => {
+    const end = +el.dataset.count, dur = 1400, t0 = performance.now();
+    if (reduce) { el.textContent = end; return; }
+    (function tick(now){ const t = Math.min(1,(now-t0)/dur); el.textContent = Math.round(end*(1-Math.pow(1-t,3))); if (t<1) requestAnimationFrame(tick); })(t0);
+  };
+
+  /* ---------- Scroll reveal ---------- */
+  const fx = document.querySelectorAll('.fx-up');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('fx-in');
+        if (en.target.hasAttribute('data-count')) runCount(en.target);
+        en.target.querySelectorAll && en.target.querySelectorAll('[data-count]').forEach(runCount);
+        io.unobserve(en.target);
+      });
+    }, {threshold:.2});
+    fx.forEach(el => io.observe(el));
+    counters.forEach(el => { if (!el.closest('.fx-up')) io.observe(el); });
+  } else {
+    fx.forEach(el => el.classList.add('fx-in'));
+    counters.forEach(el => el.textContent = el.dataset.count);
+  }
+})();
