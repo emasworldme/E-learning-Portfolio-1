@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walled Garden | Denkpartner</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="denkpartner.css">
+</head>
+<body>
+  <a class="skip" href="#dp-input">Zum Eingabefeld springen</a>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">WG</span><div><span class="eyebrow">WALLED GARDEN · DENKPARTNER</span><h1>Denken sichtbar machen. Reflexion schreiben.</h1></div></div>
+      <p>Ein sokratischer Gesprächspartner zu den Kursthemen der Erwachsenenbildung: Er denkt laut mit, erklärt mit Begriffskarten, stellt Gegenfragen und zeigt dir in Dashboards, wie du argumentierst – und begleitet deine reflexive Hausarbeit (Option 2) Kapitel für Kapitel.</p>
+      <nav class="badges" aria-label="Bereiche"><a class="badge" href="#tutorial">? Tutorial</a><a class="badge" href="#denkpartner">◎ Denkpartner</a><a class="badge" href="#schreibwerkstatt">✎ Schreibwerkstatt</a><a class="badge" href="#abgabe">✉ Abgabe</a></nav>
+      <div class="badges"><span class="badge" id="source-count">Kursquellen</span></div>
+    </header>
+    <main class="main-panel" style="margin-top:20px">
+      <section class="dp-panel tut-panel" id="tutorial" aria-labelledby="tut-title">
+        <div class="dp-head tut-head"><div><span class="eyebrow dark">TUTORIAL · SO FUNKTIONIERT ES</span><h2 id="tut-title">In 5 Schritten von der Idee zur Abgabe</h2><p>Dauer ca. 2 Minuten. Du kannst die geführte Tour jederzeit erneut starten.</p></div><button type="button" class="primary-action" id="tut-start">▶ Geführte Tour starten</button></div>
+        <ol class="tut-steps">
+          <li><b>1 · Denken</b><span>Sprich mit dem <a href="#denkpartner">Denkpartner</a> über eine These, Frage oder Erfahrung. Er zeigt seinen Gedankengang und stellt dir je eine Gegenfrage.</span></li>
+          <li><b>2 · Sehen</b><span>Das Dashboard und deine <a href="#dp-map">kognitive Landkarte</a> zeigen, welche Begriffe du nutzt, wie du sie verknüpfst und wie du argumentierst.</span></li>
+          <li><b>3 · Schreiben</b><span>Schreibe in der <a href="#schreibwerkstatt">Schreibwerkstatt</a> kapitelweise: Einleitung, Teil A, B, C und Literatur (What? · So What? · Now What?).</span></li>
+          <li><b>4 · Prüfen</b><span>„Entwurf prüfen &amp; besprechen“ zeigt, welche Anforderungen sichtbar sind. Lücken klärst du mit dem Denkpartner.</span></li>
+          <li><b>5 · Abgeben</b><span>Unter <a href="#abgabe">Abgabe</a> Matrikelnummer eintragen, Datei herunterladen und per E-Mail an die Dozentin senden.</span></li>
+        </ol>
+      </section>
+      <section class="dp-panel" id="denkpartner" aria-labelledby="dp-title">
+          <div class="dp-head"><div><span class="eyebrow dark">DENKPARTNER · SOKRATISCHER DIALOG</span><h2 id="dp-title">Denk mit mir – und sieh dein Denken</h2><p>Ein Gesprächspartner, der laut mitdenkt, mit Begriffskarten erklärt, Gegenfragen stellt und deine kognitive Landkarte sichtbar macht.</p></div><span class="assignment-tag" id="dp-state">Prüfe Modus …</span></div>
+          <div class="dp-grid">
+            <div class="dp-chat">
+              <div class="prompt-bar dp-prompts"><button type="button" data-dp-prompt="Ich denke, dass Erwachsene immer selbstgesteuert lernen wollen, weil sie Erfahrung haben.">These testen</button><button type="button" data-dp-prompt="In meinem Seminar haben nur zwei Personen geantwortet. Ich glaube, die Motivation war zu gering.">Erfahrung deuten</button><button type="button" data-dp-prompt="Ich verstehe nicht ganz, wie transformatives Lernen und Reflexion zusammenhängen.">Unklarheit klären</button></div>
+              <div id="dp-messages" class="dp-messages" role="log" aria-live="polite" aria-label="Denkpartner-Gespräch"></div>
+              <form id="dp-form" autocomplete="off"><label for="dp-input">Dein Gedanke</label><div class="composer"><textarea id="dp-input" rows="3" maxlength="2500" placeholder="Ich vermute …, weil … – aber vielleicht …"></textarea><button type="submit" id="dp-send">Denken <span aria-hidden="true">↗</span></button></div>
+              <div class="dp-actions"><button type="button" class="quiet" id="dp-mirror">🪞 Spiegel: Wie denke ich?</button><button type="button" class="quiet" id="dp-export">Landkarte exportieren</button><button type="button" class="quiet" id="dp-reset">Zurücksetzen</button></div></form>
+            </div>
+            <aside class="dp-dash" aria-label="Dashboard deines Denkens">
+              <div class="dp-kpis"><div><b id="dp-kpi-turns">0</b><span>Beiträge</span></div><div><b id="dp-kpi-concepts">0</b><span>Begriffe</span></div><div><b id="dp-kpi-links">0</b><span>Verbindungen</span></div><div><b id="dp-kpi-integ">0%</b><span>Integration</span></div></div>
+              <div class="dp-card"><h3>Argumentationsprofil</h3><div id="dp-radar"></div></div>
+              <div class="dp-card"><h3>Denkstil (Hypothese)</h3><p id="dp-style" class="small"></p><div id="dp-spark"></div><p class="small">Linie: Argumentationstiefe · Balken: Begriffe pro Beitrag</p></div>
+            </aside>
+          </div>
+          <div class="dp-card dp-mapcard"><div class="tool-heading"><h3>Deine kognitive Landkarte im Kursraum</h3><span class="counter-pill">Klick auf einen Begriff = Frage stellen</span></div><div id="dp-map"></div>
+            <p class="dp-legend"><span class="lg on"></span>von dir genutzt (Größe = Häufigkeit) <span class="lg off"></span>noch unberührt <span class="lg own"></span>deine Verbindung <span class="lg course"></span>Kurszusammenhang <span class="lg novel"></span>eigene Brücke</p></div>
+          <div class="dp-row3">
+            <div class="dp-card"><h3>Abdeckung der Kursbereiche</h3><div id="dp-coverage"></div></div>
+            <div class="dp-card"><h3>Denkebenen (nach Bloom)</h3><div id="dp-bloom"></div></div>
+            <div class="dp-card"><h3>Blinde Flecken nahe deinem Denken</h3><ul id="dp-spots" class="dp-spots"></ul></div>
+          </div>
+          <p class="dp-privacy small">Gespeichert werden nur Begriffs- und Musterzähler (im LMS bzw. Browser), keine Gesprächstexte. Alle Profile sind Gesprächsanlässe, keine Diagnose oder Note.</p>
+        </section>
+
+      <section class="dp-panel sw-panel" id="schreibwerkstatt" aria-labelledby="sw-title">
+        <div class="dp-head sw-head"><div><span class="eyebrow dark">SCHREIBWERKSTATT · HAUSARBEIT OPTION 2</span><h2 id="sw-title">Deine Reflexion schreiben – mit Denkpartner</h2><p>Schreibe kapitelweise. Die Werkstatt zeigt, welche Anforderungen des Leitfadens im Text sichtbar sind, und der Denkpartner hakt bei Lücken sokratisch nach.</p></div><span class="assignment-tag" id="sw-kpi">What? · So What? · Now What?</span></div>
+        <div class="assignment-notice"><strong>Wichtig:</strong> <a href="Hausarbeit_Option_2_Leitfaden_und_Bewertungsraster.docx" download>Originalleitfaden (DOCX)</a> · Die Werkstatt erkennt Muster (z. B. „weil“, APA-Verweise, Wenn-dann-Sätze) – sie bewertet nicht die Qualität und vergibt keine Note. Verbindlich sind Leitfaden und Modulregelungen.</div>
+        <div class="sw-topic"><label for="sw-topic">Dein Thema / deine Leitfrage</label><input id="sw-topic" maxlength="220" placeholder="z. B. Denkzeit und Beteiligung in Seminargruppen"></div>
+        <div class="sw-tabs" id="sw-tabs" role="tablist" aria-label="Kapitel der Hausarbeit"></div>
+        <div class="sw-grid">
+          <div class="sw-editor"><label for="sw-draft" class="sr-only">Entwurf des Kapitels</label><textarea id="sw-draft" rows="16"></textarea>
+            <div class="sw-bar"><span id="sw-count" class="small"></span><label class="small sw-save"><input type="checkbox" id="sw-save"> Entwurf in diesem Browser speichern</label></div>
+            <div class="reflection-actions sw-actions"><button type="button" class="primary-action" id="sw-check">✓ Entwurf prüfen &amp; besprechen</button><button type="button" class="quiet" id="sw-export">Entwurf + Checkliste exportieren</button></div></div>
+          <div class="sw-guide" id="sw-guide" aria-live="polite"></div>
+        </div>
+        <div class="sw-dash">
+          <div class="dp-card"><h3>Anforderungen je Bewertungskriterium</h3><div id="sw-rubric"></div><p class="small">Anteil sichtbar erkannter Anforderungen – keine Punkte.</p></div>
+          <div class="dp-card"><h3>Reflexionsbalance je Teil</h3><div id="sw-mix"></div><h3 style="margin-top:12px">Umfang</h3><div id="sw-length"></div></div>
+          <div class="dp-card"><h3>Wissenschaftliches Arbeiten</h3><div id="sw-science"></div></div>
+        </div>
+      </section>
+
+      <section class="dp-panel sub-panel" id="abgabe" aria-labelledby="sub-title">
+        <div class="dp-head sub-head"><div><span class="eyebrow dark">ABGABE</span><h2 id="sub-title">Reflexion abgeben</h2><p>Deine Hausarbeit wird als Word-Datei (Times New Roman 12 pt, 1,5-zeilig, 2,54 cm Rand) erzeugt. Anschließend öffnet sich eine vorbereitete E-Mail an <b>amine.merve.ercan@uni-jena.de</b>.</p></div></div>
+        <div class="sub-grid">
+          <div class="sub-fields">
+            <label for="sub-matrikel">Matrikelnummer *</label><input id="sub-matrikel" inputmode="numeric" maxlength="10" placeholder="z. B. 123456" autocomplete="off">
+            <small id="sub-matrikel-msg" class="small">Nur Ziffern (5–10 Stellen).</small>
+            <label for="sub-title-input">Titel der Arbeit</label><input id="sub-title-input" maxlength="200" placeholder="wird aus deinem Thema übernommen">
+            <label class="sub-check"><input type="checkbox" id="sub-confirm"> Ich versichere, die Arbeit selbstständig verfasst, alle Quellen nach APA 7 angegeben und beteiligte Personen anonymisiert zu haben.</label>
+            <div class="reflection-actions"><button type="button" class="primary-action" id="sub-send">✉ Datei erstellen &amp; E-Mail öffnen</button></div>
+            <p id="sub-status" class="small" role="status" aria-live="polite"></p>
+          </div>
+          <div class="sub-info dp-card"><h3>So läuft die Abgabe</h3><ol><li>Die Datei <code>Hausarbeit_Option2_&lt;Matrikelnummer&gt;.doc</code> wird heruntergeladen.</li><li>Dein E-Mail-Programm öffnet sich mit Empfängerin, Betreff und Text.</li><li><b>Hänge die heruntergeladene Datei an</b> und sende die E-Mail ab. (Browser dürfen Anhänge aus Sicherheitsgründen nicht automatisch hinzufügen.)</li></ol><p class="small">Öffnet sich kein E-Mail-Programm? Schreibe direkt an amine.merve.ercan@uni-jena.de mit Betreff „Hausarbeit Option 2 – Matrikelnr. …“. Vor der Abgabe Titelblatt und Formatierung in Word prüfen.</p><div id="sub-summary"></div></div>
+        </div>
+      </section>
+    </main>
+    <footer><div><strong>Quellengebundener Denkraum.</strong> Ohne verbundenen KI-Dienst antwortet ein regelbasierter Denkpartner auf Basis der Kursmaterialien. Gespeichert werden nur Begriffs- und Musterzähler, keine Gesprächstexte.</div><button type="button" id="complete-btn" class="quiet">Lerneinheit als bearbeitet markieren</button></footer>
+  </div>
+  <script src="config.js"></script>
+  <script src="corpus.js"></script>
+  <script src="scorm.js"></script>
+  <script src="reflection_data.js"></script>
+  <script src="denkpartner.js"></script>
+  <script src="schreibwerkstatt.js"></script>
+  <script src="abgabe.js"></script>
+</body>
+</html>

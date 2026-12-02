@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="walled_garden_denkpartner_1_0" version="1.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
+ <organizations default="org1"><organization identifier="org1"><title>Walled Garden — Denkpartner &amp; Schreibwerkstatt Reflexion</title><item identifier="item1" identifierref="res1"><title>Denkpartner: Denken sichtbar machen</title></item></organization></organizations>
+ <resources><resource identifier="res1" type="webcontent" adlcp:scormtype="sco" href="index.html"><file href="index.html"/><file href="style.css"/><file href="denkpartner.css"/><file href="config.js"/><file href="corpus.js"/><file href="scorm.js"/><file href="denkpartner.js"/><file href="reflection_data.js"/><file href="schreibwerkstatt.js"/><file href="abgabe.js"/><file href="Hausarbeit_Option_2_Leitfaden_und_Bewertungsraster.docx"/></resource></resources>
+</manifest>
