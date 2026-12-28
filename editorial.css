@@ -58,3 +58,34 @@ body{background:var(--bg)}
 .tracker-item.active,.tracker-item:hover,.tracker-percent{color:var(--ink)!important}
 .wordmark-symbol{border-color:#555!important}.cursor-orbit{border-color:#fff8!important}
 .preview-btn,.project-actions .preview-btn{background:var(--ink)!important;color:#0c0c0c!important;border-color:var(--ink)!important}
+/* ===== Cinematic layer ===== */
+/* film grain */
+body:before{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+/* vignette */
+body:after{content:"";position:fixed;inset:0;z-index:9997;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#0009 100%)}
+/* shallow depth of field: hovered card sharp, siblings soft */
+@media(hover:hover){
+ .project-grid:hover>.project-card:not(:hover),.lab-grid:hover>.lab-card:not(:hover),.ai-chain:hover>.ai-step:not(:hover),.stat-strip:hover>.stat:not(:hover){filter:grayscale(1) blur(2.5px) brightness(.7);transform:scale(.985)}
+}
+.hero-stage{mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.hero-stage canvas{filter:grayscale(1) contrast(1.15) blur(.3px)}
+/* color grade: warm highlights / teal shadows on focused visuals */
+.project-card:hover .project-visual{filter:saturate(.85) contrast(1.08) sepia(.12) hue-rotate(-8deg)!important}
+/* micro-expressions: subtle breathing & eye-like drift */
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+@keyframes drift{0%,100%{letter-spacing:-.02em}50%{letter-spacing:-.012em}}
+.hero h1 em{display:inline-block;animation:breathe 6s ease-in-out infinite}
+.hero h1 .outlined{animation:drift 9s ease-in-out infinite}
+.pulse{animation:pulse 3.7s ease-in-out infinite}
+/* natural asymmetry */
+@media(min-width:901px){
+ .project-grid>.project-card:nth-child(3n+2){margin-top:38px}
+ .lab-grid>.lab-card:nth-child(odd){transform:rotate(-.4deg)}
+ .lab-grid>.lab-card:nth-child(even){transform:rotate(.35deg) translateY(14px)}
+ .section-heading h2{margin-left:-.04em}
+ .ai-chain>.ai-step:nth-child(3){transform:translateY(26px)}
+}
+/* cinematic reveal */
+.ed-st{filter:blur(8px)}.ed-st.ed-in{filter:none}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}.hero h1 em,.hero h1 .outlined{animation:none}}
